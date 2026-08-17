@@ -1,3 +1,5 @@
+// %writefile gpu_prop.cu
+
 #include <iostream>
 #include <cuda_runtime.h>
 using namespace std;
@@ -58,7 +60,6 @@ int main() {
 
 
         cout << "Max Threads Per SM:                "<< prop.maxThreadsPerMultiProcessor<< endl;
-        cout << "Shared Memory Per Block:           "<< prop.sharedMemPerBlock / 1024<< " KB"<< std::endl;
         cout << "Registers Per Block:               "<< prop.regsPerBlock<< endl;
         cout << "L2 Cache:                          "<< prop.l2CacheSize / 1024<< " KB"<< endl;
         cout << "Max Block Dimensions: "
@@ -71,3 +72,5 @@ int main() {
     return 0;
 }
 
+// !nvcc -o gpu_prop gpu_prop.cu
+// !./gpu_prop
